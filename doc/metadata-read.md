@@ -22,7 +22,9 @@ JSON is UTF8 Encoded
   "boiler_offset": 3,        // boiler calibration
   "classic_mode": false,     // whether or not classic mode is enabled
   "nickname": "Argos xxxx",  // the name of the machine
-  "debug_led": false         // ? unsure what this is
+  "debug_led": false,        // whether or not the LEDs are in "debug" mode (flash for testing)
+  "color": "",               // what color the machine is
+  "wood": ""                 // what wood type the machine has
 }
 ```
 

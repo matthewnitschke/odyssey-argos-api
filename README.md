@@ -19,9 +19,10 @@ The name of the device will be `ARGOS`, which can be filtered by to retrieve the
 | Boiler Target Temp  | Target boiler temperature                 | [link](/doc/boiler-target-temp.md)     |
 | Grouphead Temp      | Current grouphead temperature             | [link](/doc/grouphead-current-temp.md) |
 | Fluid Level         | Whether the boiler needs water            | [link](/doc/fluid-level.md)            |
-| Metadata            | Metadata about the current device options | [link](/doc/metadata.md)               |
+| Metadata Read       | Read Metadata about the current device    | [link](/doc/metadata-read.md)               |
+| Metadata Write      | Write updated metadata fields             | [link](/doc/metadata-write.md)          |
 
-There are 2 characteristics that I am still unsure about. PRs are gladly welcome
+There is 1 characteristic that I am still unsure about. PRs are gladly welcome
 
 - `6A521C67-55B5-4384-85C0-6534E63FB09E`
   - Methods: `Read`, `Notify`
@@ -29,15 +30,16 @@ There are 2 characteristics that I am still unsure about. PRs are gladly welcome
   - Seems to change with temperature or pressure changes. Value goes from ~100 to ~1300
   - _Might_ be a resistance measurement within the boiler, used an indication for whether the machine should be descaled or not
 
-- `6A521C64-55B5-4384-85C0-6534E63FB09E`
-  - Methods: `Write`, `Notify`
-  - The only write characteristic
-  - More than likely the way of updating the [metadata](/doc/metadata.md) on the machine. I haven't discovered the expected format yet 
+## Example Apps
 
-## Example App
+The example apps can be used to test the bluetooth api and display data from a running argos espresso machine
 
-The example app can be used to test the bluetooth api and display data from a running argos espresso machine
-
+Monitor state:
 ```
 swift ./example/example.swift
+```
+
+Write Metadata:
+```
+swift ./example/metadata-write.swift
 ```
